@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Awareness</title>
+  <style>
+    :root{--bg:#04100d;--panel:rgba(8,26,23,.88);--gold:#ffd976;--gold2:#fff0b7;--teal:#49f3e4;--soft:#fff2cc;--muted:#cbe6e2;--border:rgba(255,255,255,.12)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(circle at 20% 0,rgba(73,243,228,.18),transparent 30%),radial-gradient(circle at 80% 15%,rgba(255,217,118,.10),transparent 22%),linear-gradient(180deg,#071614,#020605);color:var(--soft)}
+    .wrap{max-width:1700px;margin:auto;padding:24px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:900}
+    .navlinks{display:flex;gap:10px;flex-wrap:wrap}
+    .navlinks a{padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--soft);font-weight:800;text-decoration:none}
+    .navlinks a:hover{background:rgba(73,243,228,.14);border-color:rgba(73,243,228,.28)}
+    .hero{background:linear-gradient(180deg,rgba(10,28,24,.88),rgba(6,18,16,.96));border:1px solid rgba(255,217,118,.22);border-radius:34px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.34)}
+    .hero-frame{position:relative;border-radius:24px;overflow:hidden;background:#000}
+    .hero-frame img{display:block;width:100%;height:auto}
+    .hotspot{position:absolute;display:block;border-radius:28px;text-indent:-9999px;overflow:hidden;outline:none;background:rgba(255,255,255,0)}
+    .hotspot:hover,.hotspot:focus{box-shadow:0 0 0 2px rgba(73,243,228,.6), 0 0 24px rgba(73,243,228,.28) inset}
+    .logo-link{left:26%;top:10%;width:31%;height:26%}
+    .profile-link{left:1%;top:0.5%;width:20%;height:18%}
+    .bell-link{left:86%;top:1.8%;width:5%;height:8%}
+    .settings-link{left:92%;top:1.8%;width:5%;height:8%}
+    .start-link{left:6%;top:64.5%;width:25%;height:21%}
+    .continue-link{left:33%;top:64.5%;width:25%;height:21%}
+    .areas-link{left:58.5%;top:64.5%;width:22%;height:21%}
+    .progress-strip{left:18%;top:86.5%;width:43%;height:8.5%}
+    .quote-link{left:69%;top:92%;width:20%;height:5%}
+    .summary{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
+    .panel{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:24px;padding:22px}
+    h1{font-size:clamp(30px,4vw,54px);line-height:1;margin:0 0 10px}.lead{font-size:18px;color:#ffe7aa;line-height:1.45}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.card{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:22px;padding:18px}.card h3{margin:0 0 8px;font-size:24px}.card p{margin:0;color:#e7e4c6;line-height:1.45}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:16px;font-weight:900;text-decoration:none}.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#06110f}.secondary{background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--soft)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.progressShell{height:14px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid var(--border)}.progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:18px;padding:14px}.stat b{display:block;font-size:28px;color:var(--gold)}.tiny{font-size:13px;color:var(--muted)}
+    @media(max-width:1000px){.summary{grid-template-columns:1fr}.grid,.stats{grid-template-columns:repeat(2,1fr)} .wrap{padding:14px}}
+    @media(max-width:700px){.grid,.stats{grid-template-columns:1fr}.hero{padding:10px}.hotspot{display:none}.hero-frame{margin-bottom:12px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Awareness · Human Capabilities Training System</div>
+    <div class="navlinks">
+      <a href="mapa.html">Mapa</a>
+      <a href="areas.html">Áreas</a>
+      <a href="perfil.html">Perfil</a>
+      <a href="biblioteca.html">Biblioteca</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-frame">
+      <img src="platform/assets/inicio_estrategico.png" alt="Portada estratégica Awareness">
+      <a class="hotspot profile-link" href="perfil.html" aria-label="Perfil">Perfil</a>
+      <a class="hotspot logo-link" href="mapa.html" aria-label="Mapa general">Mapa general</a>
+      <a class="hotspot bell-link" href="perfil.html" aria-label="Perfil y actividad">Perfil</a>
+      <a class="hotspot settings-link" href="biblioteca.html" aria-label="Configuración y sistema">Biblioteca</a>
+      <a class="hotspot start-link" id="startLink" href="#" aria-label="Comenzar recorrido">Comenzar</a>
+      <a class="hotspot continue-link" id="continueLink" href="#" aria-label="Continuar recorrido">Continuar</a>
+      <a class="hotspot areas-link" href="areas.html" aria-label="Mapa de capacidades">Mapa de capacidades</a>
+      <a class="hotspot progress-strip" href="mapa.html" aria-label="Ver progreso y desbloqueos">Progreso</a>
+      <a class="hotspot quote-link" href="biblioteca.html" aria-label="Explorar filosofía Awareness">Filosofía</a>
+    </div>
+  </section>
+
+  <section class="summary">
+    <div class="panel">
+      <h1>Una entrada más estratégica</h1>
+      <p class="lead">Esta portada convierte el inicio en una experiencia más potente: mundo, promesa, progreso y acción. Desde aquí el usuario entiende qué es Awareness y puede empezar o continuar su recorrido sin perderse.</p>
+      <div class="actions">
+        <a class="btn primary" id="startBtn" href="#">Comenzar</a>
+        <a class="btn secondary" id="continueBtn" href="#">Continuar</a>
+        <a class="btn secondary" href="areas.html">Mapa de capacidades</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="unlockedCount">1/31</b>Minijuegos desbloqueados</div>
+        <div class="stat"><b id="completedCount">0/31</b>Minijuegos completados</div>
+        <div class="stat"><b id="masteryCount">0</b>Estados en Maestría</div>
+        <div class="stat"><b id="progressPct">3%</b>Progreso global</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h1 style="font-size:32px">Estado actual</h1>
+      <div class="tiny" style="margin-bottom:10px">Tu progreso se sigue guardando y toda la plataforma continúa funcionando desde esta nueva pantalla de inicio.</div>
+      <div class="progressShell"><div class="progressFill" id="progressFill"></div></div>
+      <div id="statusText" class="lead" style="font-size:17px;margin-top:14px">Preparando recorrido...</div>
+      <div class="grid">
+        <div class="card"><h3>Mapa</h3><p>Accede a los 31 minijuegos ordenados por niveles de capacidad.</p><div class="actions"><a class="btn secondary" href="mapa.html">Abrir mapa</a></div></div>
+        <div class="card"><h3>Áreas</h3><p>Visualiza las 15 áreas del potencial humano y su evolución.</p><div class="actions"><a class="btn secondary" href="areas.html">Ver áreas</a></div></div>
+        <div class="card"><h3>Perfil</h3><p>Consulta récords, progreso, fortalezas y estado actual.</p><div class="actions"><a class="btn secondary" href="perfil.html">Ver perfil</a></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const STORE='awareness_journey_v1';
+const manifestPath='00_Sistema_Awareness/awareness_manifest.json';
+function getJourney(){ let j=JSON.parse(localStorage.getItem(STORE)||'{}'); if(!j.unlocked) j.unlocked=[1]; if(!j.completed) j.completed={}; return j; }
+function statUpdate(manifest){
+  const j=getJourney();
+  const unlocked=j.unlocked || [1];
+  const completed=Object.keys(j.completed).length;
+  const mastery=Object.values(j.completed).filter(x => Number(x.best||0) >= 93).length;
+  const pct=Math.round((unlocked.length/manifest.length)*100);
+  document.getElementById('unlockedCount').textContent=`${unlocked.length}/${manifest.length}`;
+  document.getElementById('completedCount').textContent=`${completed}/${manifest.length}`;
+  document.getElementById('masteryCount').textContent=mastery;
+  document.getElementById('progressPct').textContent=`${pct}%`;
+  document.getElementById('progressFill').style.width=`${pct}%`;
+  const first = manifest[0]?.ruta + '/index.html';
+  const nextUnlocked = manifest.find(m => unlocked.includes(m.id) && !j.completed[m.id]);
+  const cont = nextUnlocked ? (nextUnlocked.ruta + '/index.html') : 'mapa.html';
+  document.getElementById('startLink').href = first;
+  document.getElementById('startBtn').href = first;
+  document.getElementById('continueLink').href = cont;
+  document.getElementById('continueBtn').href = cont;
+  document.getElementById('statusText').innerHTML = completed
+    ? `Tienes <b>${completed}</b> minijuegos completados, <b>${mastery}</b> en maestría y un progreso global del <b>${pct}%</b>. Puedes continuar tu recorrido donde lo dejaste.`
+    : `Tu viaje está listo para comenzar. El primer reto ya está desbloqueado y el sistema guardará tu evolución a medida que avances.`;
+}
+fetch(manifestPath).then(r=>r.json()).then(statUpdate).catch(()=>statUpdate([{id:1,ruta:'01_Nivel_1_Capacidades_Fundamentales/atencion/01_senal_vs_ruido'},{id:31,ruta:'03_Nivel_3_Capacidades_Humanas_Avanzadas/percepcion/31_lluvia_de_simbolos'}]));
+</script>
+</body>
+</html>
